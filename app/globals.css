@@ -1,0 +1,26 @@
+@import "tailwindcss";
+@theme { --color-accent:#00d99a; --color-slate-600:#1d4a3b; --color-slate-800:#13201e; }
+body { background:radial-gradient(ellipse at top,#0c201a,#070b0c 60%) fixed #070b0c; color:#eef3f1; font-family:Inter,"Segoe UI",system-ui,sans-serif; }
+button,select,textarea { border:1px solid #1d3a33; border-radius:.6rem; background:#0d1516; }
+button { padding:.4rem .8rem; font-size:.875rem; transition:.2s; cursor:pointer; }
+button:hover:enabled { border-color:#00d99a; }
+button:disabled { opacity:.35; }
+button:focus-visible,select:focus-visible { outline:2px solid #00d99a; }
+button[aria-pressed="true"] { background:linear-gradient(135deg,#0b5c43,#08271f); border-color:#00d99a; box-shadow:0 0 14px #00d99a44; }
+select,textarea { padding:.35rem .5rem; }
+.banner>div { flex-wrap:wrap; min-width:0; }
+.banner { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:.9rem 1rem; border:1px solid #16302a; border-radius:1rem; background:linear-gradient(90deg,#070b0c 35%,#070b0c99),url(/banner.jpg) center 35%/cover; }
+.workspace { display:grid; gap:1rem; margin-top:1rem; }
+.workspace>* { min-width:0; }
+@media (min-width:80rem) { .workspace { grid-template-columns:17rem minmax(0,1fr) 24rem; align-items:start; } }
+.panel { padding:.9rem; border:1px solid #16302a; border-radius:.9rem; background:#0c1314cc; backdrop-filter:blur(8px); }
+h2 { font-weight:600; margin-bottom:.5rem; }
+dl { display:grid; grid-template-columns:1fr auto; gap:.35rem; font-size:.875rem; } dt { color:#94a7a1; }
+.card { display:block; width:100%; text-align:left; animation:in .3s ease; }
+.lead { border-color:#00d99a; box-shadow:0 0 18px #00d99a2e; }
+.vs { border:1px solid #1d3a33; border-radius:.6rem; padding:.4rem; font-size:.75rem; color:#94a7a1; } .vs b { display:block; font-size:1.25rem; color:#eef3f1; }
+.board { box-shadow:0 0 40px #00d99a22; }
+.evalfill { background:linear-gradient(#eef3f1,#00d99a); transition:height .5s; }
+@keyframes in { from { opacity:0; transform:translateY(6px); } }
+@media (prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important; } }
+.cg-wrap coords.files { left:0; text-align:left; text-indent:3px; }

@@ -1,0 +1,13 @@
+import assert from "node:assert";
+import { spawn } from "node:child_process";
+import { parseInfo } from "./lib/uci.ts";
+const p = spawn("node", ["node_modules/stockfish/bin/stockfish-19-lite-single.js"]);
+let out = "";
+p.stdin.write("position fen 6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1\nsetoption name MultiPV value 3\ngo depth 8\n");
+await new Promise((ok) => p.stdout.on("data", (d) => { out += d; if (out.includes("bestmove")) ok(); }));
+p.kill();
+const lines = out.split("\n").map((s) => parseInfo(s, true)).filter(Boolean);
+const best = lines.filter((l) => l.id === 1).pop();
+assert.equal(best?.mate, 1); assert.equal(best.pv[0], "a1a8");
+assert.equal(parseInfo("info depth 3 multipv 1 score cp 50 pv e7e5", false).cp, -50);
+console.log("PASS: engine finds mate in 1; score parsing correct");
